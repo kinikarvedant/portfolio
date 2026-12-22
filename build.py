@@ -74,7 +74,14 @@ def facts_shiftab(p):
     return {"tests": sum(len(re.findall(r"^test\(", f.read_text(encoding="utf-8"), re.M)) for f in (p / "test").glob("*.test.ts"))}
 
 
-FACTS = {"melbourne-footfall": facts_melbourne, "smart-traffic-drl": facts_traffic, "factory-vision": facts_factory, "shiftab": facts_shiftab}
+def facts_housing(p):
+    s = json.loads((p / "results/summary.json").read_text(encoding="utf-8"))
+    ahead, mixed, behind = s["labels"].values()
+    return {"ahead": ahead, "mixed": mixed, "behind": behind, "councils": s["councils"], "ways": s["ways"],
+            "measured_to": datetime.date.fromisoformat(s["measured_to"] + "-01").strftime("%B %Y")}
+
+
+FACTS = {"vic-housing-targets": facts_housing, "melbourne-footfall": facts_melbourne, "smart-traffic-drl": facts_traffic, "factory-vision": facts_factory, "shiftab": facts_shiftab}
 
 
 def load():
@@ -85,6 +92,7 @@ def load():
         path = Path(p["path"]) if p["path"] else None
         p["facts"] = FACTS[p["slug"]](path) if p["slug"] in FACTS else {}
         p["highlights"] = [h.format(**p["facts"]) for h in p["highlights"]]  # KeyError = a number with no source
+        p["summary"] = p["summary"].format(**p["facts"])
         p["description"] = p.get("description", "").format(**p["facts"])
         p["source"] = f"https://github.com/{gh}/{p['repo']}"
         p["branch"] = subprocess.run(["git", "-C", str(path), "branch", "--show-current"], capture_output=True, text=True).stdout.strip() if path else "main"
