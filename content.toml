@@ -165,9 +165,9 @@ highlights = [
   "The method was committed before the results, and every later change to it is listed. A second calculation, written from the method alone, matched every result.",
   "A scheduled job checks for new figures and rebuilds the page. It stops if the council figures don't add up to the state total, or if a target has changed.",
 ]
-stack = ["Python", "ABS Data API", "GitHub Actions", "JavaScript", "SVG", "Excel"]
+stack = ["Python", "ABS Data API", "GitHub Actions", "JavaScript", "SVG", "Excel", "Power BI"]
 description = "Are enough homes being approved for Victoria's 2051 housing targets? All {councils} council areas, measured {ways} ways, from ABS and planning-scheme data"
-topics = ["open-data", "housing", "victoria", "australia", "abs", "data-visualization", "urban-planning", "python", "github-actions", "excel"]
+topics = ["open-data", "housing", "victoria", "australia", "abs", "data-visualization", "urban-planning", "python", "github-actions", "excel", "power-bi"]
 
 [[projects]]
 slug = "melbourne-footfall"
@@ -379,7 +379,7 @@ languages = "English (IELTS overall band 8.0); Hindi and Marathi (native); Germa
 slug = "vic-housing-targets"
 name = "Victorian Housing Target Tracker"
 when = "Dec 2026"
-tech = "Python, ABS Data API, GitHub Actions, JavaScript, Excel"
+tech = "Python, ABS Data API, GitHub Actions, JavaScript, Excel, Power BI"
 bullets = [
   "Built an open tracker of homes approved against 2051 housing targets for all {councils} Victorian council areas, from {approval_figures} monthly ABS figures, with a scheduled update that stops if totals don't match the ABS.",
   "Measured each area {ways} ways: {ahead} were ahead and {behind} behind under every method; {mixed} depend on the method.",
