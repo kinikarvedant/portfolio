@@ -376,6 +376,16 @@ leadership = "peer mentor (2024–25), project team coordinator (2023–24), tec
 languages = "English (IELTS overall band 8.0); Hindi and Marathi (native); German (basic)"
 
 [[resume.projects]]
+slug = "vic-housing-targets"
+name = "Victorian Housing Target Tracker"
+when = "Dec 2026"
+tech = "Python, ABS Data API, GitHub Actions, JavaScript, Excel"
+bullets = [
+  "Built an open tracker of homes approved against 2051 housing targets for all {councils} Victorian council areas, from {approval_figures} monthly ABS figures, with a scheduled update that stops if totals don't match the ABS.",
+  "Measured each area {ways} ways: {ahead} were ahead and {behind} behind under every method; {mixed} depend on the method.",
+]
+
+[[resume.projects]]
 slug = "melbourne-footfall"
 name = "Melbourne foot traffic: Metro Tunnel study and forecasts"
 when = "Oct 2026"
@@ -392,21 +402,16 @@ name = "Traffic signals with deep reinforcement learning"
 when = "Sep 2025 – Nov 2025"
 tech = "Python, Stable-Baselines3, SUMO"
 bullets = [
-  "Trained a PPO controller in a SUMO simulation; benchmarked it against three fixed-time plans over five seeds.",
-  "Cut mean wait to {ppo_regular} s per vehicle vs {fixed10_regular} s for the best fixed plan on its training traffic; on unseen random arrivals it lost ({ppo_random} s vs {fixed10_random} s), documented as a limitation. Retrained in Oct 2026 after fixing an action-space bug.",
-]
-
-[[resume.projects]]
-slug = "factory-vision"
-name = "Factory Vision: defect detection with YOLOv8"
-when = "Jun 2025 – Aug 2025"
-tech = "Python, YOLOv8, OpenCV, Streamlit"
-bullets = [
-  "Built a YOLOv8 scratch-and-dent detector and Streamlit app; later ran the model in-browser via ONNX Runtime Web.",
-  "Scored mAP50 {map50} on {val_images} synthetic validation images; it misses obvious dents on real photos, so real data is next.",
+  "Trained a PPO controller in SUMO and compared it with three fixed-time plans over five seeds: mean wait {ppo_regular} s vs {fixed10_regular} s for the best fixed plan on its training traffic, but it lost on unseen random arrivals ({ppo_random} s vs {fixed10_random} s).",
 ]
 
 # shorter entries, one line each
+[[resume.also]]
+slug = "factory-vision"
+name = "Factory Vision"
+when = "Jun–Aug 2025"
+text = "YOLOv8 defect detector; mAP50 {map50} on {val_images} synthetic images, weak on real photos."
+
 [[resume.also]]
 slug = "agency-mcp-server"
 name = "Agency MCP Server"

@@ -77,7 +77,7 @@ def facts_shiftab(p):
 def facts_housing(p):
     s = json.loads((p / "results/summary.json").read_text(encoding="utf-8"))
     ahead, mixed, behind = s["labels"].values()
-    return {"ahead": ahead, "mixed": mixed, "behind": behind, "councils": s["councils"], "ways": s["ways"],
+    return {"ahead": ahead, "mixed": mixed, "behind": behind, "councils": s["councils"], "ways": s["ways"], "approval_figures": f'{s["approval_figures"]:,}',
             "measured_to": datetime.date.fromisoformat(s["measured_to"] + "-01").strftime("%B %Y")}
 
 
@@ -544,7 +544,7 @@ def resume_model(c):
         "education": [{"degree": x["degree"], "school": x["short"], "note": x.get("note", "").replace(" / ", "/"), "coursework": x.get("coursework", ""), "project": x.get("project", ""),
                        "when": x["when"] + (" (expected)" if x.get("expected") else "")} for x in c["education"]],
         "projects": [{**x, "url": shown[x["slug"]]["url"], "bullets": [b.format(**shown[x["slug"]]["facts"]) for b in x["bullets"]]} for x in r["projects"]],
-        "also": [{**x, "url": shown[x["slug"]]["url"]} for x in r["also"]],
+        "also": [{**x, "url": shown[x["slug"]]["url"], "text": x["text"].format(**shown[x["slug"]]["facts"])} for x in r["also"]],
         "experience": [{**x, "points": x["points"][:2]} for x in c["experience"]],
     }
 
