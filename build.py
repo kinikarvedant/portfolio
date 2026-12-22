@@ -652,7 +652,7 @@ def resume_docx(m, path):
     d = Document()
     s = d.sections[0]
     s.page_width, s.page_height = Cm(21), Cm(29.7)
-    s.top_margin, s.bottom_margin, s.left_margin, s.right_margin = Cm(1.3), Cm(1.2), Cm(1.6), Cm(1.6)
+    s.top_margin, s.bottom_margin, s.left_margin, s.right_margin = Cm(1.3), Cm(1), Cm(1.6), Cm(1.6)
     width = s.page_width - s.left_margin - s.right_margin
     for name, size in (("Normal", 10), ("Heading 1", 11.5), ("List Bullet", 10)):
         st = d.styles[name]
@@ -667,7 +667,7 @@ def resume_docx(m, path):
             st.element.rPr.append(lang)
         lang.set(qn("w:val"), "en-AU")  # spell-check in Australian English
     h1 = d.styles["Heading 1"]
-    h1.font.bold, h1.paragraph_format.space_before, h1.paragraph_format.space_after = True, Pt(7), Pt(2)
+    h1.font.bold, h1.paragraph_format.space_before, h1.paragraph_format.space_after = True, Pt(5), Pt(2)
     bullet = d.styles["List Bullet"].paragraph_format
     bullet.left_indent, bullet.first_line_indent = Cm(.55), Cm(-.35)  # bullet inside the margin, text hanging
     now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)  # the file format stores UTC
