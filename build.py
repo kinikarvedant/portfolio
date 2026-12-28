@@ -81,7 +81,17 @@ def facts_housing(p):
             "measured_to": datetime.date.fromisoformat(s["measured_to"] + "-01").strftime("%B %Y")}
 
 
-FACTS = {"vic-housing-targets": facts_housing, "melbourne-footfall": facts_melbourne, "smart-traffic-drl": facts_traffic, "factory-vision": facts_factory, "shiftab": facts_shiftab}
+def facts_award(p):
+    study = json.loads((p / "study/results.json").read_text(encoding="utf-8"))
+    by = {x["id"]: x for x in study["ranking"]}
+    checked = json.loads((p / "cases/separate_check.json").read_text(encoding="utf-8"))["weeks"]
+    apart = [round(float(w["engine_pays_more_by"]) * 100) for w in checked if "engine_pays_more_by" in w]
+    return {"cases": len(json.loads((p / "cases/cases.json").read_text(encoding="utf-8"))["cases"]), "weeks": len(study["rosters"]), "shortcuts": len(study["ranking"]),
+            "flat": by["flat"]["median"], "flat_weeks": by["flat"]["rosters"], "loading": by["loading"]["median"],
+            "checked": len(checked), "exact": len(checked) - len(apart), "apart": max(apart)}
+
+
+FACTS = {"vic-housing-targets": facts_housing, "hospitality-award-pay": facts_award, "melbourne-footfall": facts_melbourne, "smart-traffic-drl": facts_traffic, "factory-vision": facts_factory, "shiftab": facts_shiftab}
 
 
 def load():

@@ -170,6 +170,30 @@ description = "Are enough homes being approved for Victoria's 2051 housing targe
 topics = ["open-data", "housing", "victoria", "australia", "abs", "data-visualization", "urban-planning", "python", "github-actions", "excel", "power-bi"]
 
 [[projects]]
+slug = "hospitality-award-pay"
+tagline = "Which payroll shortcuts would cost pub and hotel workers most? 14 made-up weeks, and a calculator that shows its clauses."   # one line for link previews
+short = "Hospitality Award Pay"
+glow = "#f2b36b"
+icon = "doc"
+cards = ["docs/page.png"]
+show = true
+order = 2
+repo = "hospitality-award-pay"
+path = 'C:\Data\Projects\hospitality-award-pay'
+demo = "copy"            # the repo's own page; the calculator runs the repo's Python in the visitor's browser
+title = "Hospitality Award pay engine (Victoria)"
+kicker = "Solo · Dec 2026 · live demo"
+summary = "Prices a week of shifts under the Hospitality Award in Victoria, with a clause for every pay line. Then prices {weeks} made-up weeks again with {shortcuts} payroll shortcuts, to show what each would cost."
+highlights = [
+  "One flat hourly rate left {flat_weeks} of {weeks} made-up weeks short, by a median of {flat}%. Leaving out the casual loading cost casuals {loading}%.",
+  "Tested on {cases} cases worked out by hand. A separate calculation of {checked} weeks, made from the award's text without seeing the engine, matched {exact} to the cent and the rest to within {apart} cents.",
+  "The page runs the same Python in the visitor's browser, so there's one copy of the rules and nothing typed in leaves the device.",
+]
+stack = ["Python", "Pyodide", "JavaScript", "GitHub Actions"]
+description = "Prices a week of shifts under the Hospitality Award (MA000009) in Victoria, with a clause for every pay line, and a study of {shortcuts} payroll shortcuts"
+topics = ["payroll", "australia", "victoria", "hospitality", "modern-awards", "fair-work", "python", "pyodide", "open-data"]
+
+[[projects]]
 slug = "melbourne-footfall"
 tagline = "1.6 million sensor counts: did the Metro Tunnel change foot traffic? Plus week-ahead forecasts for 99 sensors."   # one line for link previews
 short = "Melbourne Footfall"
@@ -177,7 +201,7 @@ glow = "#4cc3ff"
 icon = "pin"
 cards = ["results/forecast_week.png", "results/metro_tunnel_year_one_am_peak.png"]
 show = true
-order = 2
+order = 3
 repo = "melbourne-footfall"
 path = 'C:\Data\Projects\melbourne-footfall'
 demo = "copy"            # the repo ships its own interactive demo in demo/
@@ -201,7 +225,7 @@ glow = "#ff7a45"
 icon = "layout"
 cards = ["docs/screenshots/reports.png", "docs/screenshots/kitchen.png"]
 show = true
-order = 3
+order = 4
 repo = "shiftab"
 path = 'C:\Data\Projects\p0rtal'
 demo = "page"
@@ -230,7 +254,7 @@ glow = "#5ee08a"
 icon = "signal"
 cards = ["results/figures/ppo_demo.gif", "results/figures/ppo_vs_fixed_time.png"]
 show = true
-order = 4
+order = 5
 repo = "smart-traffic-drl"
 path = 'C:\Data\Projects\smart-traffic-drl'
 demo = "page"            # the repo's demo/ folder (a replay of recorded runs) is published at projects/smart-traffic-drl/demo/
@@ -258,7 +282,7 @@ icon = "layout"
 cards = []
 tiles = ["Dental clinic", "Coffee roaster", "Plumber"]  # the three demo businesses built from config
 show = true
-order = 5
+order = 6
 repo = "seo-geo-starter"
 path = 'C:\Data\Projects\seo-geo-starter'
 demo = "page"
@@ -284,7 +308,7 @@ glow = "#9b8cff"
 icon = "code"
 cards = []
 show = true
-order = 6
+order = 7
 repo = "agency-mcp-server"
 path = 'C:\Data\Projects\agency-mcp-server'
 demo = "page"
@@ -310,7 +334,7 @@ glow = "#ff8a4c"
 icon = "scan"
 cards = ["runs/detect/train3/val_batch0_pred.jpg", "runs/detect/train3/confusion_matrix.png"]
 show = true
-order = 7
+order = 8
 repo = "Factory-Vision"
 path = 'C:\Data\Projects\Factory Vision'
 demo = "page"            # the repo's demo/ folder is published at projects/factory-vision/demo/
@@ -335,7 +359,7 @@ glow = "#c8b6ff"
 icon = "layout"
 cards = []
 show = false             # hidden until the driver data is removed from the public repo
-order = 8
+order = 9
 repo = "Blockchain-based-route-optimization-and-loan-prediction-platform"
 path = ""
 demo = "none"
@@ -397,15 +421,22 @@ bullets = [
 ]
 
 [[resume.projects]]
-slug = "smart-traffic-drl"
-name = "Traffic signals with deep reinforcement learning"
-when = "Sep 2025 – Nov 2025"
-tech = "Python, Stable-Baselines3, SUMO"
+slug = "hospitality-award-pay"
+name = "Hospitality Award pay engine (Victoria)"
+when = "Dec 2026"
+tech = "Python, JavaScript"
 bullets = [
-  "Trained a PPO controller in SUMO and compared it with three fixed-time plans over five seeds: mean wait {ppo_regular} s vs {fixed10_regular} s for the best fixed plan on its training traffic, but it lost on unseen random arrivals ({ppo_random} s vs {fixed10_random} s).",
+  "Built an open engine that prices a week of shifts, with {cases} hand-worked test cases and a clause for every pay line.",
+  "Priced {weeks} made-up rosters with {shortcuts} payroll shortcuts: one flat rate left {flat_weeks} of the {weeks} weeks short, by a median of {flat}%.",
 ]
 
 # shorter entries, one line each
+[[resume.also]]
+slug = "smart-traffic-drl"
+name = "Traffic signals with deep RL"
+when = "Sep–Nov 2025"
+text = "PPO in SUMO; beat fixed plans on training traffic, not on random arrivals."
+
 [[resume.also]]
 slug = "factory-vision"
 name = "Factory Vision"
@@ -417,9 +448,3 @@ slug = "agency-mcp-server"
 name = "Agency MCP Server"
 when = "Oct 2026"
 text = "TypeScript Model Context Protocol server; 8 audit tools, an SSRF guard, 88 tests."
-
-[[resume.also]]
-slug = "seo-geo-starter"
-name = "Local-business site starter"
-when = "Sep 2026"
-text = "Next.js 16 codebase; three live demo sites, one config each; 257 tests."
